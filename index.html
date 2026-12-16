@@ -139,14 +139,23 @@ nav a:hover { color:var(--gold); }
 
 .hero {
   min-height:100vh;
+  min-height:100svh;
   display:flex;
   align-items:center;
+  justify-content:center;
   padding-top:120px;
   padding-bottom:80px;
+  text-align:center;
 }
 
 .hero-content {
-  max-width:790px;
+  width:100%;
+  max-width:1050px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
 }
 
 .eyebrow {
@@ -155,7 +164,8 @@ nav a:hover { color:var(--gold); }
   font-weight:700;
   letter-spacing:3px;
   text-transform:uppercase;
-  margin-bottom:22px;
+  margin-bottom:28px;
+  text-align:center;
 }
 
 h1,h2,h3 {
@@ -164,9 +174,26 @@ h1,h2,h3 {
 }
 
 h1 {
-  font-size:clamp(40px,6.5vw,80px);
-  line-height:1.08;
-  margin:0 0 25px;
+  font-size:clamp(42px,6vw,78px);
+  line-height:1.2;
+  margin:0 0 30px;
+}
+
+.hero h1 {
+  width:100%;
+  max-width:1000px;
+  text-align:center;
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:500;
+  letter-spacing:-1px;
+  color:#fffdf8;
+  text-shadow:0 4px 30px rgba(0,0,0,.45);
+}
+
+.hero h1 span {
+  display:block;
+  margin-top:10px;
+  color:#e4d4b8;
 }
 
 .hero-text {
@@ -766,7 +793,10 @@ footer strong { color:white; }
   <div class="hero-content reveal">
     <p class="eyebrow">Краснодарский край · отдых за городом</p>
 
-    <h1>Новый год в кругу близких — в атмосфере настоящего отдыха</h1>
+    <h1 class="hero-title">
+  Новый год в —
+  <span>в атмосфере настоящего отдыха</span>
+</h1>
 
     <p class="hero-text">
       Уютные домики, подогреваемый бассейн и спокойная территория,
