@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17251e">
+<meta name="description" content="База отдыха Сердце природы — уютные домики, бассейн и отдых в Краснодарском крае.">
+<title>Сердце природы — база отдыха</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#17251e;
+  --green2:#24382d;
+  --gold:#c3a879;
+  --white:#fffdf8;
+  --line:rgba(255,255,255,.15);
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body {
+  margin:0;
+  color:var(--white);
+  background:var(--green);
+  font-family:"Manrope",Arial,sans-serif;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+a { color:inherit; }
+button { font:inherit; }
+
+.video-background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:#17251e;
+}
+
+.video-background video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.video-background::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(10,22,15,.78);
+}
+
+.container {
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
+}
+
+header {
+  position:fixed;
+  z-index:1000;
+  top:0;
+  left:0;
+  width:100%;
+  background:rgba(18,31,24,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+
+.nav-wrap {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+
+.logo strong {
+  font-family:"Playfair Display",serif;
+  font-size:23px;
+  font-weight:600;
+}
+
+.logo span {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-top:5px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+nav a {
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  color:rgba(255,255,255,.88);
+}
+
+nav a:hover { color:var(--gold); }
+
+.nav-book {
+  border:1px solid var(--gold);
+  padding:10px 17px;
+}
+
+.menu-button {
+  display:none;
+  color:white;
+  background:transparent;
+  border:1px solid var(--line);
+  width:44px;
+  height:44px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+  padding-bottom:80px;
+}
+
+.hero-content {
+  max-width:790px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+h1,h2,h3 {
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:500;
+}
+
+h1 {
+  font-size:clamp(40px,6.5vw,80px);
+  line-height:1.08;
+  margin:0 0 25px;
+}
+
+.hero-text {
+  max-width:590px;
+  color:rgba(255,255,255,.78);
+  font-size:17px;
+  margin-bottom:25px;
+}
+
+.hero-price {
+  color:var(--gold);
+  font-weight:800;
+  font-size:17px;
+  margin-bottom:27px;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 24px;
+  background:var(--gold);
+  border:1px solid var(--gold);
+  color:#17251e;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.button:hover {
+  transform:translateY(-2px);
+  background:#d3bc96;
+}
+
+.button-outline {
+  color:white;
+  background:transparent;
+}
+
+.hero-note {
+  margin-top:48px;
+  color:rgba(255,255,255,.6);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.section {
+  padding:105px 0;
+}
+
+.section-heading {
+  max-width:700px;
+  margin-bottom:45px;
+}
+
+.section-heading h2 {
+  font-size:clamp(34px,4.5vw,53px);
+  line-height:1.15;
+  margin:0 0 18px;
+}
+
+.section-heading p {
+  color:rgba(255,255,255,.7);
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+}
+
+.about-copy h2 {
+  font-size:clamp(34px,4vw,49px);
+  line-height:1.15;
+  margin:0 0 20px;
+}
+
+.about-copy>p {
+  color:rgba(255,255,255,.76);
+}
+
+.about-photo {
+  min-height:460px;
+  overflow:hidden;
+}
+
+.about-photo img {
+  width:100%;
+  height:100%;
+  min-height:460px;
+  object-fit:cover;
+  display:block;
+}
+
+.facts {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:28px;
+}
+
+.fact {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+
+.fact strong {
+  display:block;
+  color:var(--gold);
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+}
+
+.fact span {
+  color:rgba(255,255,255,.7);
+  font-size:12px;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:55px;
+}
+
+.feature {
+  padding:25px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--line);
+  min-height:150px;
+}
+
+.feature-number {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.feature h3 {
+  font-size:22px;
+  margin:0 0 8px;
+}
+
+.feature p {
+  color:rgba(255,255,255,.68);
+  font-size:12px;
+  margin:0;
+}
+
+.gallery-section {
+  background:rgba(8,18,12,.45);
+}
+
+.gallery-group {
+  margin-top:38px;
+}
+
+.gallery-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:15px;
+  margin-bottom:17px;
+}
+
+.gallery-title h3 {
+  font-size:27px;
+  margin:0;
+}
+
+.gallery-title span {
+  color:rgba(255,255,255,.55);
+  font-size:11px;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.gallery-item {
+  padding:0;
+  border:0;
+  background:#26372d;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  cursor:zoom-in;
+}
+
+.gallery-item img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:transform .4s;
+}
+
+.gallery-item:hover img {
+  transform:scale(1.05);
+}
+
+.price-section {
+  padding:105px 0;
+}
+
+.price-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.price-card {
+  padding:35px;
+  border:1px solid rgba(195,168,121,.4);
+  background:rgba(19,34,25,.82);
+}
+
+.price-card.featured {
+  background:rgba(195,168,121,.13);
+}
+
+.price-label {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.price-card h3 {
+  font-size:27px;
+  margin:13px 0;
+}
+
+.price-value {
+  font-family:"Playfair Display",serif;
+  font-size:48px;
+  margin:12px 0;
+}
+
+.price-value small {
+  font-family:"Manrope",sans-serif;
+  font-size:12px;
+  color:rgba(255,255,255,.65);
+}
+
+.price-card p {
+  color:rgba(255,255,255,.7);
+  font-size:13px;
+  margin:0;
+}
+
+.time-note {
+  margin-top:22px;
+  padding:17px 20px;
+  border-left:2px solid var(--gold);
+  background:rgba(255,255,255,.06);
+  font-size:13px;
+}
+
+.contacts-section {
+  background:rgba(8,17,12,.5);
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.contact-info h2 {
+  font-size:clamp(34px,4vw,49px);
+  line-height:1.15;
+  margin:0 0 18px;
+}
+
+.contact-info>p {
+  color:rgba(255,255,255,.7);
+}
+
+.contact-line {
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.contact-line span {
+  display:block;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.contact-line a,
+.contact-line strong {
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.contact-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+/* Иконка Яндекс Карт */
+.map-card {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:28px;
+  min-height:170px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(195,168,121,.4);
+  text-decoration:none;
+  transition:.25s;
+}
+
+.map-card:hover {
+  background:rgba(255,255,255,.12);
+  transform:translateY(-3px);
+}
+
+.map-icon {
+  width:66px;
+  height:66px;
+  flex-shrink:0;
+  border-radius:17px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.map-icon img {
+  width:52px;
+  height:52px;
+  object-fit:contain;
+}
+
+.map-card h3 {
+  font-size:23px;
+  margin:0 0 5px;
+}
+
+.map-card p {
+  color:rgba(255,255,255,.7);
+  font-size:12px;
+  margin:0;
+}
+
+.map-arrow {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:25px;
+}
+
+.address-note {
+  color:rgba(255,255,255,.58);
+  font-size:12px;
+  margin-top:16px;
+  line-height:1.7;
+}
+
+footer {
+  padding:27px 20px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:rgba(255,255,255,.55);
+  font-size:11px;
+}
+
+footer strong { color:white; }
+
+.whatsapp-float {
+  position:fixed;
+  z-index:900;
+  right:22px;
+  bottom:22px;
+  width:57px;
+  height:57px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#258b58;
+  color:white;
+  font-size:26px;
+  text-decoration:none;
+  box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.lightbox {
+  display:none;
+  position:fixed;
+  z-index:2000;
+  inset:0;
+  background:rgba(0,0,0,.93);
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.lightbox.open { display:flex; }
+
+.lightbox img {
+  max-width:95%;
+  max-height:88vh;
+  object-fit:contain;
+}
+
+.lightbox-close {
+  position:absolute;
+  top:15px;
+  right:22px;
+  border:0;
+  background:none;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .65s,transform .65s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+@media(max-width:800px) {
+  .container { width:calc(100% - 36px); }
+
+  .menu-button {
+    display:block;
+  }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    padding:12px 22px 20px;
+    background:rgba(18,31,24,.98);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+
+  nav.open { display:flex; }
+
+  nav a {
+    padding:13px 3px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+
+  nav .nav-book {
+    text-align:center;
+    margin-top:10px;
+  }
+
+  .hero { min-height:100svh; }
+
+  .section,
+  .price-section { padding:78px 0; }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .about-photo,
+  .about-photo img {
+    min-height:350px;
+  }
+
+  .features {
+    grid-template-columns:repeat(2,1fr);
+    margin-top:35px;
+  }
+
+  .contact-grid { gap:28px; }
+}
+
+@media(max-width:540px) {
+  .container { width:calc(100% - 32px); }
+
+  .logo strong { font-size:20px; }
+
+  h1 { font-size:clamp(39px,11vw,54px); }
+
+  .hero-text { font-size:15px; }
+
+  .section,
+  .price-section { padding:68px 0; }
+
+  .features { grid-template-columns:1fr; }
+
+  .gallery-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+  }
+
+  .gallery-item { aspect-ratio:1/1; }
+
+  .gallery-title {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:3px;
+  }
+
+  .price-grid { grid-template-columns:1fr; }
+
+  .price-card { padding:27px 22px; }
+
+  .map-card { padding:19px; gap:13px; }
+
+  .map-icon {
+    width:55px;
+    height:55px;
+  }
+
+  .map-icon img {
+    width:44px;
+    height:44px;
+  }
+
+  .map-card h3 { font-size:19px; }
+
+  .map-card p { font-size:11px; }
+
+  .whatsapp-float {
+    right:15px;
+    bottom:15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after {
+    transition-duration:.01ms!important;
+  }
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="video-background">
+  <video autoplay muted loop playsinline poster="yard1.jpg">
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<header>
+  <div class="container nav-wrap">
+    <a class="logo" href="#home">
+      <strong>Сердце природы</strong>
+      <span>База отдыха</span>
+    </a>
+
+    <button class="menu-button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#about">О базе</a>
+      <a href="#price">Прайс</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav-book" href="https://wa.me/79180833392" target="_blank" rel="noopener">Забронировать</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="container hero" id="home">
+  <div class="hero-content reveal">
+    <p class="eyebrow">Краснодарский край · отдых за городом</p>
+
+    <h1>Новый год в кругу близких — в атмосфере настоящего отдыха</h1>
+
+    <p class="hero-text">
+      Уютные домики, подогреваемый бассейн и спокойная территория,
+      где можно провести время с близкими и отдохнуть от городской суеты.
+    </p>
+
+    <p class="hero-price">От 1 500 ₽ с человека</p>
+
+    <a class="button" href="https://wa.me/79180833392?text=Здравствуйте!%20Хочу%20уточнить%20детали%20бронирования%20на%20базе%20отдыха%20Сердце%20природы." target="_blank" rel="noopener">
+      Забронировать отдых
+    </a>
+
+    <div class="hero-note">Место, куда хочется возвращаться</div>
+  </div>
+</section>
+
+<section class="container section" id="about">
+
+  <div class="about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow">О базе отдыха</p>
+
+      <h2>Пространство для отдыха в своём ритме</h2>
+
+      <p>
+        «Сердце природы» — место для отдыха с семьёй и друзьями.
+        На территории расположены четыре уютных домика, продуманные
+        зоны отдыха и всё необходимое, чтобы провести время спокойно
+        и с комфортом.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><strong>4</strong><span>отдельных домика</span></div>
+        <div class="fact"><strong>3</strong><span>гостя в каждом домике</span></div>
+        <div class="fact"><strong>12</strong><span>гостей — вместимость домиков</span></div>
+        <div class="fact"><strong>24/7</strong><span>отдых в любое время суток</span></div>
+      </div>
+    </div>
+
+    <div class="about-photo reveal">
+      <img src="house1.jpg" alt="Интерьер домика на базе отдыха" loading="lazy">
+    </div>
+  </div>
+
+  <div class="features">
+    <article class="feature reveal">
+      <div class="feature-number">01 / ПРОЖИВАНИЕ</div>
+      <h3>Уютные домики</h3>
+      <p>В каждом домике — собственная санитарная комната с душем и кондиционер.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-number">02 / БАССЕЙНЫ</div>
+      <h3>Отдых у воды</h3>
+      <p>Подогреваемый взрослый бассейн и отдельные уличные детские бассейны.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-number">03 / ТЕРРИТОРИЯ</div>
+      <h3>Зоны отдыха</h3>
+      <p>Зонты, шезлонги, терраса с садовой мебелью и просторная территория.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-number">04 / ПИТАНИЕ</div>
+      <h3>Кухня и столовая</h3>
+      <p>Просторная закрытая столовая и кухня для самостоятельного приготовления еды.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-number">05 / НА ПРИРОДЕ</div>
+      <h3>Мангал и рыбалка</h3>
+      <p>Мангальная зона и место для рыбалки.</p>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-number">06 / АКТИВНОСТИ</div>
+      <h3>Досуг</h3>
+      <p>Настольный теннис и две SUP-доски для активного отдыха.</p>
+    </article>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container section">
+
+    <div class="section-heading reveal">
+      <p class="eyebrow">Фотогалерея</p>
+      <h2>Посмотрите, где будет проходить ваш отдых</h2>
+      <p>Интерьеры домиков и территория базы отдыха.</p>
+    </div>
+
+    <div class="gallery-group reveal">
+      <div class="gallery-title">
+        <h3>Домики</h3>
+        <span>Уют внутри каждого пространства</span>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item"><img src="house1.jpg" alt="Интерьер домика 1" loading="lazy"></button>
+        <button class="gallery-item"><img src="house2.jpg" alt="Интерьер домика 2" loading="lazy"></button>
+        <button class="gallery-item"><img src="house3.jpg" alt="Интерьер домика 3" loading="lazy"></button>
+      </div>
+    </div>
+
+    <div class="gallery-group reveal">
+      <div class="gallery-title">
+        <h3>Территория и отдых</h3>
+        <span>Пространство для приятного времени</span>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item"><img src="yard1.jpg" alt="Территория базы 1" loading="lazy"></button>
+        <button class="gallery-item"><img src="yard2.jpg" alt="Территория базы 2" loading="lazy"></button>
+        <button class="gallery-item"><img src="yard3.jpg" alt="Территория базы 3" loading="lazy"></button>
+        <button class="gallery-item"><img src="yard4.jpg" alt="Территория базы 4" loading="lazy"></button>
+        <button class="gallery-item"><img src="yard5.jpg" alt="Территория базы 5" loading="lazy"></button>
+        <button class="gallery-item"><img src="yard6.jpg" alt="Территория базы 6" loading="lazy"></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container price-section" id="price">
+
+  <div class="section-heading reveal">
+    <p class="eyebrow">Стоимость отдыха</p>
+    <h2>Выберите удобный формат</h2>
+    <p>Стоимость указана за одного человека.</p>
+  </div>
+
+  <div class="price-grid">
+    <article class="price-card reveal">
+      <div class="price-label">Дневное пребывание</div>
+      <h3>Отдых в течение дня</h3>
+      <div class="price-value">1 500 ₽ <small>/ человек</small></div>
+      <p>Для тех, кто хочет провести день на территории базы отдыха.</p>
+    </article>
+
+    <article class="price-card featured reveal">
+      <div class="price-label">Проживание</div>
+      <h3>Отдых на сутки</h3>
+      <div class="price-value">6 000 ₽ <small>/ человек</small></div>
+      <p>Полноценный отдых с размещением в домике.</p>
+    </article>
+  </div>
+
+  <div class="time-note reveal">
+    <strong>Время заезда и выезда:</strong>
+    заезд — в 12:00, выезд — в 12:00 следующего дня.
+  </div>
+
+</section>
+
+<section class="contacts-section" id="contacts">
+  <div class="container section">
+
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <p class="eyebrow">Контакты</p>
+        <h2>Будем рады видеть вас</h2>
+        <p>Свяжитесь с нами, чтобы уточнить свободные даты и детали бронирования.</p>
+
+        <div class="contact-line">
+          <span>Телефон</span>
+          <a href="tel:+79180833392">+7 (918) 083-33-92</a>
+        </div>
+
+        <div class="contact-line">
+          <span>Адрес</span>
+          <strong>Краснодарский край, Динской район, станица Пластуновская, улица Верхненабережная, 16</strong>
+        </div>
+
+        <div class="contact-actions">
+          <a class="button" href="https://wa.me/79180833392?text=Здравствуйте!%20Хочу%20уточнить%20детали%20бронирования%20на%20базе%20Сердце%20природы." target="_blank" rel="noopener">
+            Написать в WhatsApp
+          </a>
+
+          <a class="button button-outline" href="tel:+79180833392">
+            Позвонить
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal">
+
+        <a class="map-card"
+           href="https://yandex.ru/maps/?text=Краснодарский%20край,%20Динской%20район,%20станица%20Пластуновская,%20улица%20Верхненабережная,%2016"
+           target="_blank"
+           rel="noopener"
+           aria-label="Открыть адрес базы отдыха в Яндекс Картах">
+
+          <div class="map-icon">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Yandex_Maps_icon.svg/128px-Yandex_Maps_icon.svg.png"
+                 alt="Яндекс Карты">
+          </div>
+
+          <div>
+            <h3>Как нас найти</h3>
+            <p>Открыть адрес и построить маршрут в Яндекс Картах</p>
+          </div>
+
+          <div class="map-arrow">↗</div>
+        </a>
+
+        <p class="address-note">
+          Краснодарский край, Динской район,<br>
+          станица Пластуновская,<br>
+          улица Верхненабережная, 16.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Сердце природы</strong> · База отдыха · Краснодарский край,
+  ст. Пластуновская, ул. Верхненабережная, 16
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/79180833392?text=Здравствуйте!%20Хочу%20уточнить%20детали%20бронирования%20на%20базе%20Сердце%20природы."
+   target="_blank"
+   rel="noopener"
+   aria-label="Написать в WhatsApp">✆</a>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <button class="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
+  <img src="" alt="Увеличенная фотография">
+</div>
+
+<script>
+// Мобильное меню
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.querySelector('nav');
+
+menuButton.addEventListener('click', () => {
+  const opened = navigation.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(opened));
+  menuButton.textContent = opened ? '×' : '☰';
+});
+
+navigation.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navigation.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.textContent = '☰';
+  });
+});
+
+// Появление блоков при прокрутке
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+
+// Увеличение фотографий
+const lightbox = document.querySelector('.lightbox');
+const lightboxImage = lightbox.querySelector('img');
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightboxImage.src = '';
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.gallery-item').forEach(button => {
+  button.addEventListener('click', () => {
+    const img = button.querySelector('img');
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
