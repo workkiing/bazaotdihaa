@@ -438,8 +438,25 @@ h1,h2,h3 {
 
 .price-grid {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,1fr);
   gap:18px;
+}
+
+.price-card {
+  padding:28px 24px;
+}
+
+.price-card h3 {
+  font-size:25px;
+}
+
+.price-value {
+  font-size:clamp(34px,3vw,44px);
+}
+
+.price-card.exclusive {
+  border-color:var(--gold);
+  background:rgba(195,168,121,.15);
 }
 
 .price-card {
@@ -1059,10 +1076,11 @@ footer strong { color:white; }
 
   <div class="section-heading reveal">
     <p class="eyebrow">Стоимость отдыха</p>
-    <h2>Выберите удобный формат</h2>
-    <p>Стоимость указана за одного человека.</p>
+    <h2>Выберите подходящий для себя вариант отдыха</h2>
+    <p></p>
   </div>
 
+ 
   <div class="price-grid">
     <article class="price-card reveal">
       <div class="price-label">Дневное пребывание</div>
@@ -1072,12 +1090,20 @@ footer strong { color:white; }
     </article>
 
     <article class="price-card featured reveal">
-      <div class="price-label">С ночевкой</div>
+      <div class="price-label">С ночёвкой</div>
       <h3>Отдых на сутки</h3>
       <div class="price-value">6 000 ₽ <small>/ домик</small></div>
       <p>Полноценный отдых с размещением в домике.</p>
     </article>
+
+    <article class="price-card exclusive reveal">
+      <div class="price-label">Эксклюзивный отдых</div>
+      <h3>Вся база отдыха</h3>
+      <div class="price-value">25 000 ₽ <small>/ сутки</small></div>
+      <p>Аренда всей базы отдыха исключительно для вашей компании до 12 человек. Вся территория и зоны отдыха только в вашем распоряжении.</p>
+    </article>
   </div>
+
 
   <div class="time-note reveal">
     <strong>Время заезда и выезда:</strong>
